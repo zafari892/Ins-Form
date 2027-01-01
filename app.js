@@ -27,7 +27,7 @@ const availableForms = [
       left: 78.65,
       top: 6.62,
       width: 20.25,
-      height: 16.15
+      height: 16.919
     }
   },
   {
@@ -39,9 +39,9 @@ const availableForms = [
     image: 'assets/civil-institution-lahore.jpg',
     photo: {
       left: 78.65,
-      top: 6.62,
+      top: 5.851,
       width: 20.25,
-      height: 16.15
+      height: 12.304
     }
   }
 ];
