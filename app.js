@@ -27,7 +27,7 @@ const availableForms = [
       left: 78.65,
       top: 6.62,
       width: 20.25,
-      height: 16.919
+      height: 16.926
     }
   },
   {do
@@ -41,7 +41,7 @@ const availableForms = [
       left: 78.65,
       top: 5.851,
       width: 20.25,
-      height: 14.612
+      height: 14.622
     }
   }
 ];
