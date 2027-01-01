@@ -5,8 +5,10 @@ const search = document.getElementById('search');
 const formList = document.getElementById('formList');
 const emptyMessage = document.getElementById('emptyMessage');
 const resultCount = document.getElementById('resultCount');
+
 const photoInput = document.getElementById('photoInput');
 const photoPreview = document.getElementById('photoPreview');
+const formPreview = document.getElementById('formPreview');
 const photoStatus = document.getElementById('photoStatus');
 const downloadBtn = document.getElementById('downloadBtn');
 
@@ -20,7 +22,13 @@ const availableForms = [
     category: 'Family',
     title: 'Family Institution Form',
     subtitle: 'Senior Civil Judge (Family Division), District Lahore',
-    image: 'assets/family-institution-lahore.jpg'
+    image: 'assets/family-institution-lahore.jpg',
+    photo: {
+      left: 78.65,
+      top: 6.62,
+      width: 20.25,
+      height: 16.15
+    }
   },
   {
     id: 'civil-lahore',
@@ -28,7 +36,13 @@ const availableForms = [
     category: 'Civil',
     title: 'Civil Institution Form',
     subtitle: 'Civil Court, District Lahore',
-    image: 'assets/civil-institution-lahore.jpg'
+    image: 'assets/civil-institution-lahore.jpg',
+    photo: {
+      left: 78.65,
+      top: 6.62,
+      width: 20.25,
+      height: 16.15
+    }
   }
 ];
 
@@ -38,8 +52,8 @@ function renderForms() {
   const matches = availableForms.filter(f =>
     (!district.value || f.district === district.value) &&
     (!category.value || f.category === category.value) &&
-    (!q || (f.title + ' ' + f.subtitle + ' ' + f.district + ' ' + f.category)
-      .toLowerCase().includes(q))
+    (!q || (f.title + ' ' + f.subtitle + ' ' +
+      f.district + ' ' + f.category).toLowerCase().includes(q))
   );
 
   formList.innerHTML = '';
@@ -64,26 +78,50 @@ function renderForms() {
 
       b.classList.add('selected');
       selectedForm = f;
+
+      formPreview.src = f.image;
+      formPreview.alt = f.title;
+
+      updatePhotoPosition();
     });
 
     formList.appendChild(b);
   });
 
   resultCount.textContent =
-    matches.length + ' form' + (matches.length === 1 ? '' : 's') + ' available';
+    matches.length + ' form' + (matches.length === 1 ? '' : 's') +
+    ' available';
 
   emptyMessage.hidden = matches.length !== 0;
+
+  if (matches.length > 0) {
+    formList.querySelector('.form-card').click();
+  } else {
+    formPreview.removeAttribute('src');
+    photoPreview.style.display = 'none';
+  }
 }
 
-[district, category].forEach(el =>
-  el.addEventListener('change', renderForms)
-);
+function updatePhotoPosition() {
+  if (!selectedForm) return;
 
+  const p = selectedForm.photo;
+  const overlay = document.querySelector('.photo-overlay');
+
+  overlay.style.left = p.left + '%';
+  overlay.style.top = p.top + '%';
+  overlay.style.width = p.width + '%';
+  overlay.style.height = p.height + '%';
+
+  photoPreview.style.display = selectedPhoto ? 'block' : 'none';
+}
+
+district.addEventListener('change', renderForms);
+category.addEventListener('change', renderForms);
 search.addEventListener('input', renderForms);
 
 photoInput.addEventListener('change', () => {
   const file = photoInput.files && photoInput.files[0];
-
   if (!file) return;
 
   if (!['image/jpeg', 'image/png'].includes(file.type)) {
@@ -135,6 +173,13 @@ downloadBtn.addEventListener('click', async () => {
   photo.className = 'photo-print';
   photo.src = selectedPhoto;
 
+  const p = selectedForm.photo;
+
+  photo.style.left = p.left + '%';
+  photo.style.top = p.top + '%';
+  photo.style.width = p.width + '%';
+  photo.style.height = p.height + '%';
+
   printArea.append(form, photo);
   document.querySelector('main').appendChild(printArea);
 
@@ -154,7 +199,7 @@ downloadBtn.addEventListener('click', async () => {
 
   } catch (error) {
     printArea.remove();
-    alert('Form image could not be loaded. Please check the uploaded form image.');
+    alert('Form image could not be loaded. Check the image filename.');
   }
 });
 
