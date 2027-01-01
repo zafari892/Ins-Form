@@ -1,101 +1,216 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Punjab Law Forms — select an institution form, upload your photograph and prepare a printable PDF.">
+<meta name="description" content="Punjab Law Forms - Online Court Institution Forms">
 <meta name="theme-color" content="#102a43">
 <title>Punjab Law Forms | Online Institution Forms</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
 <header class="site-header">
-  <a class="brand" href="index.html" aria-label="Punjab Law Forms home">
-    <span class="brand-mark">§</span><span><strong>Punjab Law Forms</strong><small>ONLINE INSTITUTION FORMS</small></span>
+  <a class="brand" href="index.html">
+    <span class="brand-mark">§</span>
+    <span><strong>Punjab Law Forms</strong>
+    <small>ONLINE INSTITUTION FORMS</small></span>
   </a>
-  <nav><a href="index.html" class="active">Home</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+  <nav>
+    <a href="index.html" class="active">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
 </header>
 
 <main>
-  <section class="hero">
-    <div class="hero-copy">
-      <span class="eyebrow">SIMPLE • FAST • MOBILE FRIENDLY</span>
-      <h1>Prepare your court form<br><em>with your photograph.</em></h1>
-      <p>Select the district and case category, choose an available form, upload your photograph and print or save the completed form as PDF.</p>
-      <div class="hero-points"><span>✓ Fixed photo position</span><span>✓ No account required</span><span>✓ Photo processed on your device</span></div>
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">SIMPLE • FAST • MOBILE FRIENDLY</span>
+    <h1>Prepare your court form<br><em>with your photograph.</em></h1>
+    <p>Select your district and case category, choose an available form, upload your photograph and save as PDF.</p>
+    <div class="hero-points">
+      <span>✓ Fixed photo position</span>
+      <span>✓ No account required</span>
+      <span>✓ Photo processed on your device</span>
     </div>
-    <div class="hero-art" aria-hidden="true"><div class="paper"><div class="paper-top"></div><div class="paper-line long"></div><div class="paper-line"></div><div class="paper-line short"></div><div class="paper-photo"></div><div class="paper-line long"></div><div class="paper-line"></div></div><div class="hero-seal">PLF</div></div>
-  </section>
-
-  <div class="ad-slot" aria-label="Advertisement space"><span>ADVERTISEMENT</span><small>Advertisement space</small></div>
-
-  <section class="workspace">
-    <div class="section-heading"><div><span class="eyebrow">FORM FINDER</span><h2>Find your institution form</h2></div><span class="step-tag">01 — SELECT</span></div>
-    <div class="filters">
-      <label>District
-        <select id="district">
-          <option value="">Select District</option>
-          <option>Lahore</option><option>Kasur</option><option>Sheikhupura</option><option>Nankana Sahib</option>
-          <option>Faisalabad</option><option>Jhang</option><option>Toba Tek Singh</option><option>Chiniot</option>
-          <option>Rawalpindi</option><option>Attock</option><option>Jhelum</option><option>Chakwal</option>
-          <option>Gujranwala</option><option>Gujrat</option><option>Hafizabad</option><option>Mandi Bahauddin</option><option>Wazirabad</option>
-          <option>Sialkot</option><option>Narowal</option><option>Multan</option><option>Khanewal</option><option>Lodhran</option><option>Vehari</option>
-          <option>Bahawalpur</option><option>Bahawalnagar</option><option>Rahim Yar Khan</option>
-          <option>Dera Ghazi Khan</option><option>Muzaffargarh</option><option>Rajanpur</option><option>Layyah</option><option>Taunsa</option>
-          <option>Sargodha</option><option>Khushab</option><option>Mianwali</option><option>Bhakkar</option>
-          <option>Sahiwal</option><option>Okara</option><option>Pakpattan</option>
-          <option>Other Punjab District</option>
-        </select>
-      </label>
-      <label>Case Category
-        <select id="category">
-          <option value="">Select Case Category</option>
-          <option value="Civil">Civil</option><option value="Family">Family</option><option value="Rent">Rent</option>
-          <option value="Succession">Succession</option><option value="Criminal">Criminal</option>
-        </select>
-      </label>
-      <label class="search-label">Search form
-        <input id="search" type="search" placeholder="Search available forms…">
-      </label>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="paper">
+      <div class="paper-top"></div>
+      <div class="paper-line long"></div>
+      <div class="paper-line"></div>
+      <div class="paper-line short"></div>
+      <div class="paper-photo"></div>
+      <div class="paper-line long"></div>
+      <div class="paper-line"></div>
     </div>
+    <div class="hero-seal">PLF</div>
+  </div>
+</section>
 
-    <div class="results-head"><h3>Available forms</h3><span id="resultCount">1 form available</span></div>
-    <div id="formList" class="form-list">
-      <button class="form-card selected" id="familyForm" type="button">
-        <span class="file-icon">PDF</span><span class="form-card-copy"><strong>Family Institution Form</strong><small>Senior Civil Judge (Family Division), District Lahore</small></span><span class="arrow">→</span>
-      </button>
+<div class="ad-slot">
+  <span>ADVERTISEMENT</span>
+  <small>Advertisement space</small>
+</div>
+
+<section class="workspace">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">FORM FINDER</span>
+      <h2>Find your institution form</h2>
     </div>
-    <p id="emptyMessage" class="empty-message" hidden>No matching form is available yet. More district and case-category forms can be added when their original blank templates are provided.</p>
-  </section>
+    <span class="step-tag">01 — SELECT</span>
+  </div>
 
-  <section class="workspace upload-section">
-    <div class="section-heading"><div><span class="eyebrow">PHOTO UPLOAD</span><h2>Add your photograph</h2><p class="muted">The photo will be placed automatically in the fixed box on the selected form.</p></div><span class="step-tag">02 — UPLOAD</span></div>
-    <div class="upload-grid">
-      <div class="upload-card">
-        <label class="upload-drop" for="photoInput">
-          <span class="upload-symbol">↑</span><strong>Choose your photograph</strong><span>JPG or PNG • Maximum 10 MB</span><span class="choose-button">Browse photo</span>
-        </label>
-        <input id="photoInput" type="file" accept="image/jpeg,image/png" hidden>
-        <div class="photo-status" id="photoStatus" role="status">No photograph selected.</div>
-        <div class="privacy-note"><span>🔒</span><p><strong>Your privacy matters.</strong><br>Your photograph is processed in your browser and is not uploaded to this website's server.</p></div>
+  <div class="filters">
+    <label>District
+      <select id="district">
+        <option value="">Select District</option>
+        <option>Lahore</option>
+        <option>Kasur</option>
+        <option>Sheikhupura</option>
+        <option>Nankana Sahib</option>
+        <option>Faisalabad</option>
+        <option>Rawalpindi</option>
+        <option>Gujranwala</option>
+        <option>Multan</option>
+        <option>Other Punjab District</option>
+      </select>
+    </label>
+
+    <label>Case Category
+      <select id="category">
+        <option value="">Select Case Category</option>
+        <option value="Civil">Civil</option>
+        <option value="Family">Family</option>
+        <option value="Rent">Rent</option>
+        <option value="Succession">Succession</option>
+        <option value="Criminal">Criminal</option>
+      </select>
+    </label>
+
+    <label class="search-label">Search form
+      <input id="search" type="search" placeholder="Search available forms">
+    </label>
+  </div>
+
+  <div class="results-head">
+    <h3>Available forms</h3>
+    <span id="resultCount">0 forms available</span>
+  </div>
+
+  <div id="formList" class="form-list"></div>
+
+  <p id="emptyMessage" class="empty-message" hidden>
+    No matching form is available yet.
+  </p>
+</section>
+
+<section class="workspace upload-section">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">PHOTO UPLOAD</span>
+      <h2>Add your photograph</h2>
+      <p class="muted">Your photo will be placed automatically in the selected form.</p>
+    </div>
+    <span class="step-tag">02 — UPLOAD</span>
+  </div>
+
+  <div class="upload-grid">
+    <div class="upload-card">
+      <label class="upload-drop" for="photoInput">
+        <span class="upload-symbol">↑</span>
+        <strong>Choose your photograph</strong>
+        <span>JPG or PNG • Maximum 10 MB</span>
+        <span class="choose-button">Browse photo</span>
+      </label>
+
+      <input id="photoInput" type="file" accept="image/jpeg,image/png" hidden>
+
+      <div class="photo-status" id="photoStatus">
+        No photograph selected.
       </div>
-      <div class="preview-card">
-        <div class="preview-heading"><strong>Form preview</strong><span class="live-dot">LIVE PREVIEW</span></div>
-        <div class="preview-window"><div class="form-sheet"><img src="assets/family-institution-lahore.jpg" alt="Family Institution Form"><div class="photo-overlay"><img id="photoPreview" alt="Your uploaded photograph"></div></div></div>
-        <div class="preview-foot">Photograph position and dimensions are fixed for this form.</div>
+
+      <div class="privacy-note">
+        <span>🔒</span>
+        <p><strong>Your privacy matters.</strong><br>
+        Your photograph is processed in your browser.</p>
       </div>
     </div>
-    <div class="download-row"><div><strong>Ready to prepare your form?</strong><small>Use your browser's Print dialog and select “Save as PDF”.</small></div><button id="downloadBtn" class="primary-button" type="button">Download / Save as PDF <span>↓</span></button></div>
-  </section>
 
-  <div class="ad-slot lower-ad"><span>ADVERTISEMENT</span><small>Advertisement space</small></div>
+    <div class="preview-card">
+      <div class="preview-heading">
+        <strong>Form preview</strong>
+        <span class="live-dot">LIVE PREVIEW</span>
+      </div>
 
-  <section class="how-section">
-    <span class="eyebrow">HOW IT WORKS</span><h2>Three simple steps</h2>
-    <div class="how-grid"><article><b>01</b><h3>Select a form</h3><p>Choose the district and case category to find an available institution form.</p></article><article><b>02</b><h3>Upload a photo</h3><p>Select a JPG or PNG photograph. It is automatically fitted into the fixed photo box.</p></article><article><b>03</b><h3>Save as PDF</h3><p>Preview the form, then print or save it as a PDF from your device.</p></article></div>
-  </section>
+      <div class="preview-window">
+        <div class="form-sheet">
+          <img id="formPreview"
+               src="assets/family-institution-lahore.jpg"
+               alt="Selected Institution Form">
+
+          <div class="photo-overlay">
+            <img id="photoPreview" alt="Your photograph">
+          </div>
+        </div>
+      </div>
+
+      <div class="preview-foot">
+        Photograph position is fixed for the selected form.
+      </div>
+    </div>
+  </div>
+
+  <div class="download-row">
+    <div>
+      <strong>Ready to prepare your form?</strong>
+      <small>Print and select Save as PDF.</small>
+    </div>
+    <button id="downloadBtn" class="primary-button" type="button">
+      Download / Save as PDF ↓
+    </button>
+  </div>
+</section>
+
+<div class="ad-slot lower-ad">
+  <span>ADVERTISEMENT</span>
+  <small>Advertisement space</small>
+</div>
+
+<section class="how-section">
+  <span class="eyebrow">HOW IT WORKS</span>
+  <h2>Three simple steps</h2>
+  <div class="how-grid">
+    <article><b>01</b><h3>Select a form</h3>
+      <p>Choose your district and case category.</p></article>
+    <article><b>02</b><h3>Upload a photo</h3>
+      <p>Select your photograph.</p></article>
+    <article><b>03</b><h3>Save as PDF</h3>
+      <p>Print or save the completed form.</p></article>
+  </div>
+</section>
 </main>
 
-<footer><div class="footer-brand"><strong>Punjab Law Forms</strong><small>Online institution form assistance</small></div><div class="footer-links"><a href="about.html">About</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a></div><p>© <span id="year"></span> Punjab Law Forms. All rights reserved.</p><p class="disclaimer">This website is an independent form-preparation service and is not an official court or government website. Users should verify the latest form requirements with the relevant court.</p></footer>
+<footer>
+  <div class="footer-brand">
+    <strong>Punjab Law Forms</strong>
+    <small>Online institution form assistance</small>
+  </div>
+  <div class="footer-links">
+    <a href="about.html">About</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <p>© <span id="year"></span> Punjab Law Forms. All rights reserved.</p>
+  <p class="disclaimer">
+    This is an independent form-preparation website, not an official court website.
+  </p>
+</footer>
+
 <script src="app.js"></script>
-</body></html>
+</body>
+</html>
